@@ -50,7 +50,22 @@
 
 **If we want to ignore anything that we dont want to put inside docker container we can put that inside .dockerignore.**
 
+# Docker commands:
 
+* To create an image : docker build -t myapp .
+    * -t=tag which gives us to write title/name
+    * . = current dir (right now docker file is in cd)
+* To see all the images: docker images
+* To create a container based on an image: docker run --name myapp_c1 -p 3000:3000 -d myapp2
+    * myapp2 = image name
+    * -p = to set port
+    * left 3000 = our device localhost port
+    * right 3000 = container port
+    * -d = detached
+* To see running docker processes: docker ps
+* To see al docker processes: docker ps -a
+* To stop docker container: docker stop myapp_c1
+* To start docker container: docker start myapp_c1
 
 
 
