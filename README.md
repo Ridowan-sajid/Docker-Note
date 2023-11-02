@@ -90,7 +90,9 @@
       docker start myapp_c1
 
 
+# Layer Caching:
 
+**First of all, We can't edit any image(until volume come into the picture). Everytime we need to create a new one. Suppose, We create an image based on an application later we changed something on that application, now we have to create a new image. suppose our application is based on nodejs version 17. So, for first time when we created an image we downloaded the nodejs version 17. Again for 2nd time when we created updated image we need to again download the nodejs version 17. So, We can efficiently write something like if already something is loaded and no need to update we can use the previous loaded one and it is called caching.**
 
 
 
