@@ -73,11 +73,11 @@
     * left 3000 = our device localhost port
     * right 3000 = container port
     * -d = detached
-* To see running docker processes (can see all container and used images):
+* To see running docker processes (can see container and used images):
 
       docker ps
   
-* To see all docker processes (can see all container and used images):
+* To see all docker processes (can see container and used images):
 
       docker ps -a
   
@@ -93,14 +93,39 @@
 
       docker image rm myapp
 
-      * myapp = image name
+  * myapp = image name
   
 * To delete images which is in use:
 
       docker image rm myapp -f
 
-      * myapp = image name
-      * -f = force (myapp will be deleted with used container)
+  * myapp = image name
+  * -f = force (myapp will be deleted with used container)
+
+* To delete Container:
+
+      docker container rm myapp_c2
+
+  * myapp_c2 = container name
+ 
+* To delete multiple Container:
+
+      docker container rm myapp_c1 myapp_c2
+
+* To delete all Container and all images:
+
+      docker system prune -a
+
+* To create versioning on images:
+
+      docker build -t myapp:v1 .
+
+  * it will create an image with a tag(version) v1
+
+* To create a container based on a specific version of image:
+
+      docker run --name myapp_c1 -p 3000:3000 -d myapp2:v1
+
 
 # Layer Caching:
 
