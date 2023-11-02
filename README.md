@@ -73,11 +73,11 @@
     * left 3000 = our device localhost port
     * right 3000 = container port
     * -d = detached
-* To see running docker processes:
+* To see running docker processes (can see all container and used images):
 
       docker ps
   
-* To see all docker processes:
+* To see all docker processes (can see all container and used images):
 
       docker ps -a
   
@@ -89,6 +89,18 @@
 
       docker start myapp_c1
 
+* To delete images:
+
+      docker image rm myapp
+
+      * myapp = image name
+  
+* To delete images which is in use:
+
+      docker image rm myapp -f
+
+      * myapp = image name
+      * -f = force (myapp will be deleted with used container)
 
 # Layer Caching:
 
