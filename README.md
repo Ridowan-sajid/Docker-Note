@@ -94,8 +94,30 @@
 
 **First of all, We can't edit any image(until volume come into the picture). Everytime we need to create a new one. Suppose, We create an image based on an application later we changed something on that application, now we have to create a new image. suppose our application is based on nodejs version 17. So, for first time when we created an image we downloaded the nodejs version 17. Again for 2nd time when we created updated image we need to again download the nodejs version 17. So, We can efficiently write something like if already something is loaded and no need to update we can use the previous loaded one and it is called caching.**
 
+**Here is the updated image which we created before for better caching**
 
 
+        # First Layer: setting an parent Image
+        FROM node:17-alpine
+        
+        # making API/app as a working dir
+        WORKDIR /app
+        
+        COPY package.json .
+        
+        # to write any command
+        RUN npm install
+        
+        # copying everything from API to API/app
+        COPY . .
+        
+        # exposing port to reach
+        EXPOSE 3000
+        
+        # to run any command in runtime
+        CMD [ "node","index.js" ]
+
+**This first four layer will be cached because first layer will download the node version which is already loaded. 2nd layer is also same. In third layer we copied package.json to WORKDIR(/app). Because in fourth layer we used "run npm install" so, for download all necessary file we need to know about package.json. thats why we are copying only one file so that we necessary file don't need to download for second time.**
 
 
 
