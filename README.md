@@ -161,13 +161,22 @@
 **Volume is something which help us to map between host(main application) and container. In docker, images are read only but with the help volume we can change in container(not image). That means now if we change anything in main application and use volume then main application's evry chages will be mapped into container. That's a relief, now we don't need to create images for multiple time.**
 
 
+**To run docker with volume:**
+
+    docker run --name myapp_c2_v -p 3000:3000 -v D:\Docker\api\:/app myapp:nodemon2
+    
+  * -v = volume
+  * D:\Docker\api\ = api file path
 
 
+**To run docker with multiple volume(2nd volume is for a specific file so that volume don't map that file. Example: in main app suppose we delete node_module, for mapping volume will delete it from the container, 2nd one will prevent it from deleting):**
+
+     docker run --name myapp_c2_v -p 3000:3000 -v D:\Docker\api\:/app -v /app/node_modules          myapp:nodemon2
+
+  * /app/node_modules = node_modules will be not mapped
 
 
-
-
-
+**From now if you change something in application it will be reflected inside the container too.**
 
 
 
