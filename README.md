@@ -156,6 +156,22 @@
 
 **This first four layer will be cached because first layer will download the node version which is already loaded. 2nd layer is also same. In third layer we copied package.json to WORKDIR(/app). Because in fourth layer we used "run npm install" so, for download all necessary file we need to know about package.json. thats why we are copying only one file so that we necessary file don't need to download for second time.**
 
+# Volume
+
+**Volume is something which help us to map between host(main application) and container. In docker, images are read only but with the help volume we can change in container(not image). That means now if we change anything in main application and use volume then main application's evry chages will be mapped into container. That's a relief, now we don't need to create images for multiple time.**
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
