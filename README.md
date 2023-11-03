@@ -204,6 +204,10 @@
         CMD [ "npm","run","dev" ]
     
 
+# Compose
+
+**so for bigger project we may required frontend, backend, and database connection etc. These three things are individual. So, we need to create three container and need to maintain them at the same time and also we need to create a connection between three of them which is pain. To solve this issue docker compose came into the picture. In docker compose we will have only one compose file where we will put all of the container's command. Then if we run that compose all the container's command will run at the same time, no need to manage individually. Easy peasy.**
+
 
 
 
