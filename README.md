@@ -160,7 +160,6 @@
 
 **Volume is something which help us to map between host(main application) and container. In docker, images are read only but with the help volume we can change in container(not image). That means now if we change anything in main application and use volume then main application's evry chages will be mapped into container. That's a relief, now we don't need to create images for multiple time.**
 
-
 **To run docker with volume:**
 
     docker run --name myapp_c2_v -p 3000:3000 -v D:\Docker\api\:/app myapp:nodemon2
@@ -177,6 +176,42 @@
 
 
 **From now if you change something in application it will be reflected inside the container too.**
+
+**N:B: For nodejs application need to install nodemon first**
+
+* **Here is an example of updated image with installing process of nodemon:**
+
+        # First Layer: setting an parent Image
+        FROM node:17-alpine
+        
+        RUN npm install -g nodemon
+        
+        # making API/app as a working dir
+        WORKDIR /app
+        
+        COPY package.json .
+        
+        # to write any command
+        RUN npm install
+        
+        # copying everything from API to API/app
+        COPY . .
+        
+        # exposing port to reach
+        EXPOSE 3000
+        
+        # to run any command in runtime
+        CMD [ "npm","run","dev" ]
+    
+
+
+
+
+
+
+
+
+
 
 
 
