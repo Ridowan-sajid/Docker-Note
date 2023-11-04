@@ -168,7 +168,7 @@
   * D:\Docker\api\ = api file path
 
 
-**To run docker with multiple volume(2nd volume is for a specific file so that volume don't map that file. Example: in main app suppose we delete node_module, for mapping volume will delete it from the container, 2nd one will prevent it from deleting):**
+**To run docker with multiple volume(2nd volume is for a specific file so that volume don't map that file ex: in main app suppose we delete node_module, for mapping volume will delete it from the container. With that second volume(anonymous volume) we are saying to container that, use your own downloaded node_modules no need to map from host computer):**
 
      docker run --name myapp_c2_v -p 3000:3000 -v D:\Docker\api\:/app -v /app/node_modules          myapp:nodemon2
 
@@ -206,7 +206,7 @@
 
 # Compose
 
-**For compose now we don't need write any command. we don't need to create an image and a container with that image. Behind the scene Docker Compose will create both at the same time.**
+**For compose now we don't need to write any command. we don't need to create an image and any container. Behind the scene Docker Compose will create both at the same time.**
 
 
 **Another pros is in bigger project we may required frontend, backend, and database connection etc. These three things are individual. So, we need to create three container and need to maintain them at the same time and also we need to create a connection between three of them which is pain. To solve this issue docker compose comes into the picture. In docker compose we will have only one compose file where we will put all of the container's command. Then if we run that compose all the container's command will run at the same time, no need to manage individually. Easy peasy.**
