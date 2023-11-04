@@ -225,6 +225,7 @@
         volumes:
           - ./api:/app
           - /app/node_modules
+    # version :"3.8" is docker compose version not docker version
     # api = service name (services are containers)
     # build = path of the Dockerfile
     # rest u can understand.
