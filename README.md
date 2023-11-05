@@ -92,6 +92,7 @@
 * To delete images:
 
       docker image rm myapp
+      docker rmi myapp (alternat)
 
   * myapp = image name
   
