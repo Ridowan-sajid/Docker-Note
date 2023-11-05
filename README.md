@@ -213,6 +213,14 @@
 
 **For creating docker compose: We need to create a file at root path named 🐔 docker-compose.yml 🐔. Picture is given below.**
 
+**To run docker compose:**
+
+    docker compose up
+    
+**To stop docker compose:**
+
+    docker compose down
+
 **Inside docker-compose.yaml:**
 
     version: "3.8"
@@ -302,7 +310,7 @@
     # api = service name (services are containers)
     # build = path of the Dockerfile
     # rest u can understand.
-    # stdin_open = true means the it will not close defaultly in cmd(opposite of -d)
+    # stdin_open = true means running compose will not close defaultly in cmd(opposite of -d)
 
 
 
