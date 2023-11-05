@@ -315,8 +315,26 @@
 
 
 
+# Error:
 
+**So, I face with three major error in this learning phase.**
 
+* In docker compose it showing that I don't have express module:
+   * I solve it by adding(this error is appearing because node have no permission to access node_module. So we give the permission):
+     
+            RUN chown -R node:node node_modules
+     
+* In docker compose vite react is working fine but not found in browser. So I need to set a host:true inside vite.config.js file also I set port 4040 to use in docker.
+
+        export default defineConfig({
+          plugins: [react()],
+          server: {
+            host: true,
+            port: 4040,
+          },
+        });
+
+* In vite react volume is added but if I change anything in file it's not reflecting changes in docker compose though express js is working fine this way. Couldn't able to solve this problem.
 
 
 
