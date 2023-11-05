@@ -81,18 +81,18 @@
 
       docker ps -a
   
+* To start docker container:
+
+      docker start myapp_c1
+  
 * To stop docker container:
 
       docker stop myapp_c1
   
-* To start docker container:
-
-      docker start myapp_c1
-
 * To delete images:
 
       docker image rm myapp
-      docker rmi myapp (alternat)
+      docker rmi image_id (alternat)
 
   * myapp = image name
   
