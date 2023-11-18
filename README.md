@@ -308,6 +308,7 @@
           - ./app/blogApp:/app
           - /app/node_modules
         stdin_open: true
+        
     # api = service name (services are containers)
     # build = path of the Dockerfile
     # rest u can understand.
@@ -315,6 +316,65 @@
 
 
 
+
+# Let's add Docker in a mern application:
+
+**docker-compose.yaml**
+
+    version: "3.8"
+    services:
+      api:
+        build: ./api
+        image: ridowan/apiapp
+        container_name: api_c3
+        ports:
+          - "4000:4000"
+        volumes:
+          - ./api:/app
+          - /app/node_modules
+      blogapp:
+        build: ./app/blogApp
+        image: ridowan/blogapp
+        container_name: app_c2
+        ports:
+          - "4040:4040"
+        volumes:
+          - ./app/blogApp:/app
+          - /app/node_modules
+        stdin_open: true
+        depends_on:
+          - mongo
+    
+      mongo:
+        image: mongo
+        restart: always
+        ports:
+          - "27017:27017"
+        container_name: mongo-container
+        environment:
+          MONGO_INITDB_ROOT_USERNAME: root
+          MONGO_INITDB_ROOT_PASSWORD: Admin12345
+          MONGO_INITDB_DATABASE: School
+        volumes:
+          - mongo-db:/data/db
+    volumes:
+      mongo-db:
+
+    # depends_on = blogapp is depended on mongo. So, if somehow blogapp started first it wouldn't find any database thats why we used depends_on. So, that blogapp will start after mongo.
+    # restart: always  => if it's not find any connection it will restart again and again until find the connection
+    #    environment:
+    #      MONGO_INITDB_ROOT_USERNAME: root
+    #      MONGO_INITDB_ROOT_PASSWORD: Admin12345
+    #      MONGO_INITDB_DATABASE: School
+    # without these mongo wouldn't able to connect
+    
+    #     volumes:
+    #       - mongo-db:/data/db
+    # volumes:
+    #   mongo-db:
+    # So, when we created a compose we may store so many data inside database, If we delete those container and re create again it wouldn't find any data bcz we are not copying any database file. Now, volume help us to do this (- mongo-db:/data/db) all the data will store in data/db. After re create it will check into this folder for already ctreated data.
+
+**N:B: To add mongodb we don't need to create mongodb image we add it through docker-compose.yaml file. We will write required mongodb connection code inside docker-compose file.**
 
 # Error:
 
@@ -336,6 +396,10 @@
         });
 
 * In vite react volume is added but if I change anything in file it's not reflecting changes in docker compose though express js is working fine this way. Couldn't able to solve this problem.
+
+* When I try to add mongodb it's occuring an error which is mongoose is not installed (this type).
+
+  to solve this error I run a command: docker-compose up --build
 
 
 
