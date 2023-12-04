@@ -450,7 +450,8 @@
 
 
 
-
+* In python I had to set db instead of localhost as host in database setting:
+  
 
 
 
