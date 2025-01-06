@@ -222,6 +222,10 @@
 
     docker compose down
 
+**To remove cache from docker:**
+
+    docker system prune -a --volumes
+
 **Inside docker-compose.yaml:**
 
     version: "3.8"
